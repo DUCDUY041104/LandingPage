@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wander-blue: #7bb5cc;
+  --color-wander-orange: #d9772b;
+  --color-wander-dark: #1f3d47;
+  --color-wander-text: #2a3b45;
+  --color-cutout-overlay: #f3efe8;
+
+  --font-outfit: "Outfit", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-outfit);
+}
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: var(--font-inter);
+    background-color: #f3efe8;
+    color: #1f3d47;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+}
+
+/* UI/UX PROMAX - HIỆU ỨNG CHIỀU SÂU (DEPTH & 3D EFFECTS) */
+@layer utilities {
+  /* 1. Glassmorphism Promax - Khối kính cường lực chiều sâu */
+  .glass-promax {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.25) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 
+      0 20px 50px rgba(31, 61, 71, 0.12),
+      0 4px 15px rgba(0, 0, 0, 0.05),
+      inset 0 1px 1px rgba(255, 255, 255, 0.8),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-promax-dark {
+    background: linear-gradient(135deg, rgba(31, 61, 71, 0.85) 0%, rgba(31, 61, 71, 0.65) 100%);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 
+      0 25px 60px rgba(0, 0, 0, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  }
+
+  /* 2. Hiệu ứng thẻ 3D có chiều sâu nhiều lớp (Layered Depth Card) */
+  .depth-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 
+      0 10px 30px -10px rgba(31, 61, 71, 0.12),
+      0 4px 10px -2px rgba(31, 61, 71, 0.05),
+      inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .depth-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 
+      0 25px 50px -12px rgba(31, 61, 71, 0.22),
+      0 0 25px rgba(217, 119, 43, 0.15),
+      inset 0 2px 4px rgba(255, 255, 255, 1);
+    border-color: rgba(217, 119, 43, 0.4);
+  }
+
+  /* 3. Đèn nền không gian (Ambient Glowing Blobs) */
+  .ambient-glow-orange {
+    background: radial-gradient(circle, rgba(217, 119, 43, 0.25) 0%, rgba(217, 119, 43, 0) 70%);
+  }
+
+  .ambient-glow-blue {
+    background: radial-gradient(circle, rgba(123, 181, 204, 0.3) 0%, rgba(123, 181, 204, 0) 70%);
+  }
+
+  .ambient-glow-dark {
+    background: radial-gradient(circle, rgba(31, 61, 71, 0.2) 0%, rgba(31, 61, 71, 0) 70%);
+  }
+
+  /* 4. Shadow chiều sâu cho nút bấm (Deep Button Shadow) */
+  .btn-depth-orange {
+    background: linear-gradient(135deg, #e58335 0%, #d9772b 100%);
+    box-shadow: 
+      0 10px 20px -5px rgba(217, 119, 43, 0.4),
+      0 4px 6px -2px rgba(217, 119, 43, 0.2),
+      inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-depth-orange:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 15px 30px -5px rgba(217, 119, 43, 0.6),
+      0 8px 12px -4px rgba(217, 119, 43, 0.3),
+      inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  }
+
+  .btn-depth-dark {
+    background: linear-gradient(135deg, #2a5260 0%, #1f3d47 100%);
+    box-shadow: 
+      0 10px 20px -5px rgba(31, 61, 71, 0.35),
+      0 4px 6px -2px rgba(31, 61, 71, 0.15),
+      inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-depth-dark:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 15px 30px -5px rgba(31, 61, 71, 0.5),
+      0 8px 12px -4px rgba(31, 61, 71, 0.25),
+      inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  }
+
+  /* 5. Hiệu ứng nổi lơ lửng 3D Parallax */
+  .animate-float-slow {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-medium {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 3s infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(217, 119, 43, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(217, 119, 43, 0.6); }
+}
+
+@keyframes textReveal {
+  0% { transform: translateY(100%); opacity: 0; filter: blur(8px); }
+  100% { transform: translateY(0%); opacity: 1; filter: blur(0px); }
+}
+
+@keyframes meshGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@layer utilities {
+  .animate-text-reveal {
+    animation: textReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .mesh-bg-dynamic {
+    background: linear-gradient(-45deg, rgba(243, 239, 232, 1), rgba(235, 230, 220, 1), rgba(123, 181, 204, 0.15), rgba(217, 119, 43, 0.1));
+    background-size: 400% 400%;
+    animation: meshGradient 15s ease infinite;
+  }
+}
+
+
